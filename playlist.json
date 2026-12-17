@@ -1,0 +1,71 @@
+{
+  "program": {
+    "loop": [
+      {
+        "id": "ej-1",
+        "label": "5 piezas al azar",
+        "source": "tienda",
+        "pick": "aleatorio",
+        "count": 5,
+        "duration": 0,
+        "template": "",
+        "element_ids": [],
+        "break_every": 0,
+        "break_ids": []
+      },
+      {
+        "id": "ej-2",
+        "label": "Vídeo personalizado",
+        "source": "instagram_video",
+        "pick": "fijos",
+        "count": 1,
+        "duration": 0,
+        "template": "mitad",
+        "element_ids": [
+          "ig-Dgn97iIKv-B"
+        ],
+        "break_every": 0,
+        "break_ids": []
+      },
+      {
+        "id": "ej-3",
+        "label": "8 piezas, 5 segundos",
+        "source": "tienda",
+        "pick": "aleatorio",
+        "count": 8,
+        "duration": 5,
+        "template": "",
+        "element_ids": [],
+        "break_every": 0,
+        "break_ids": []
+      },
+      {
+        "id": "ej-4",
+        "label": "Una publicación de Instagram",
+        "source": "instagram",
+        "pick": "orden",
+        "count": 1,
+        "duration": 0,
+        "template": "mitad",
+        "element_ids": [],
+        "break_every": 0,
+        "break_ids": []
+      },
+      {
+        "id": "redes-final",
+        "label": "Síguenos en nuestras redes",
+        "source": "anuncio",
+        "pick": "fijos",
+        "count": 1,
+        "duration": 0,
+        "template": "redes",
+        "element_ids": [
+          "anuncio-redes"
+        ],
+        "break_every": 0,
+        "break_ids": []
+      }
+    ]
+  },
+  "items": []
+}
