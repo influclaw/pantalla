@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalls by Mara · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,450;0,6..72,600;1,6..72,450&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1c1612; --paper:#f3eee6; --card:#fffdf9; --coral:#c85a45; --muted:#6d6258; --line:rgba(28,22,18,.12); --sage:#3d5648; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(700px 280px at 100% -10%, rgba(200,90,69,.14), transparent 60%), var(--paper); color:var(--ink); font-family:Outfit,"Segoe UI",sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding:26px 5vw 0; }
+  .brand strong { font-family:Newsreader,Georgia,serif; font-size:34px; font-weight:600; }
+  .brand span { display:block; color:var(--muted); margin-top:2px; }
+  a.ghost, button.ghost { color:var(--ink); text-decoration:none; border:1px solid var(--line); background:transparent; border-radius:999px; padding:8px 14px; font:500 14px Outfit,sans-serif; cursor:pointer; }
+  nav { display:flex; gap:8px; padding:16px 5vw 0; flex-wrap:wrap; }
+  nav button { border:0; background:transparent; color:var(--muted); font:600 15px Outfit,sans-serif; padding:8px 12px; border-radius:999px; cursor:pointer; }
+  nav button.on { background:var(--ink); color:var(--paper); }
+  #statusline { margin:14px 5vw 0; color:var(--sage); font-size:14px; line-height:1.4; }
+  main { padding:14px 5vw 80px; max-width:1240px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; }
+  .toolbar, .row, .split { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .split { align-items:flex-start; }
+  .grow { flex:1; min-width:240px; }
+  input, select, textarea { width:100%; border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; font:500 15px Outfit,sans-serif; color:var(--ink); }
+  .toolbar > input, .toolbar > select { width:auto; flex:1 1 180px; max-width:280px; }
+  textarea { min-height:88px; resize:vertical; }
+  label.field { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  button.solid, button.tiny { border:0; cursor:pointer; border-radius:999px; background:var(--ink); color:var(--paper); font:600 14px Outfit,sans-serif; }
+  button.solid { padding:10px 16px; }
+  button.tiny { padding:7px 12px; }
+  button.coral { background:var(--coral); }
+  button.warn { background:transparent; color:#8d3b2c; border:1px solid rgba(141,59,44,.35); }
+  .help { color:var(--muted); font-size:14px; line-height:1.4; margin:0 0 12px; }
+  .banner { background:#1c1612; color:#f3eee6; border-radius:16px; padding:14px 16px; line-height:1.45; margin-bottom:12px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+  .stat em { display:block; font-style:normal; color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+  .stat strong { display:block; margin-top:6px; font-family:Newsreader,Georgia,serif; font-size:24px; font-weight:600; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:middle; font-size:14px; }
+  th { color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
+  td img, .ph { width:54px; height:54px; object-fit:cover; border-radius:10px; background:#e7dfd4; display:block; }
+  .ph { display:grid; place-items:center; color:var(--muted); font-size:11px; }
+  tr.rowlink { cursor:pointer; }
+  tr.rowlink:hover { background:rgba(200,90,69,.06); }
+  .badge { display:inline-block; border-radius:999px; padding:2px 8px; background:#efe7dc; font-size:12px; }
+  .badge.edit { background:rgba(200,90,69,.15); color:#8d3b2c; }
+  .switch { position:relative; width:44px; height:26px; display:inline-block; }
+  .switch input { appearance:none; width:44px; height:26px; margin:0; background:#ddd; border-radius:99px; border:0; cursor:pointer; }
+  .switch input:checked { background:var(--coral); }
+  .switch i { position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:white; pointer-events:none; transition:transform .15s ease; }
+  .switch input:checked + i { transform:translateX(18px); }
+  .bulk { position:sticky; bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:var(--ink); color:var(--paper); border-radius:16px; padding:10px; margin-top:10px; }
+  .bulk input, .bulk select { width:auto; background:#fff; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,100%); background:var(--card); border-left:1px solid var(--line); z-index:20; overflow:auto; padding:22px 18px 40px; box-shadow:-20px 0 50px rgba(28,22,18,.12); }
+  .block .drawer { position:static; height:auto; width:100%; border:1px solid var(--line); border-radius:10px; padding:14px; box-shadow:none; }
+  .block { display:grid; grid-template-columns:28px 1fr; gap:8px; padding:12px 0; border-top:1px solid var(--line); }
+  .block.drop { background:rgba(200,90,69,.1); }
+  .handle { cursor:grab; color:var(--muted); font-size:18px; padding-top:8px; user-select:none; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .cycle { max-height:72vh; overflow:auto; }
+  .cycle li { display:grid; grid-template-columns:36px 1fr auto; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .layout-wrap { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(240px,.7fr); gap:14px; }
+  #layout-stage { position:relative; width:100%; aspect-ratio:16/9; background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; touch-action:none; }
+  .reg { position:absolute; border:1.5px solid var(--ink); background:rgba(255,253,249,.78); cursor:move; overflow:hidden; }
+  .reg b { position:absolute; left:6px; top:4px; font-size:12px; pointer-events:none; }
+  .reg:after { content:""; position:absolute; right:0; bottom:0; width:12px; height:12px; background:var(--coral); }
+  .region-settings { border-bottom:1px solid var(--line); padding:8px 0; }
+  .region-settings summary { cursor:pointer; }
+  .screen-preview { width:100%; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; pointer-events:none; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .chips button.on { background:var(--coral); }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--paper); padding:12px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s ease; z-index:30; }
+  .toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+  .check { width:18px; height:18px; }
+  @media (max-width:900px) {
+    .stats, .layout-wrap, .grid2, .grid3 { grid-template-columns:1fr; }
+    header { flex-direction:column; align-items:flex-start; }
+  }
+
+  :root { --paper:#f6f5f1; --card:#fff; --line:#e4e0d8; --coral:#9d4634; }
+  body { background:var(--paper); }
+  header, nav, main { padding-inline:clamp(16px,4vw,64px); }
+  header { align-items:center; }
+  nav { padding-bottom:12px; border-bottom:1px solid var(--line); }
+  main { max-width:1600px; margin:auto; }
+  .page-head { margin:8px 0 20px; }
+  .page-head h1 { font:600 clamp(30px,5vw,46px) Newsreader,Georgia,serif; margin:0 0 5px; }
+  .page-head p { margin:0; }
+  .card { border-radius:14px; padding:clamp(12px,2vw,24px); }
+  .row + .row, .block .row { margin-top:10px; }
+  summary { cursor:pointer; padding:10px 0; font-weight:600; }
+  details.options { margin-top:8px; border-top:1px solid var(--line); }
+  .block { margin-top:14px; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .block-preview select { margin-bottom:8px; }
+  .block-preview iframe { display:block; background:var(--paper); }
+  .piece-picker { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+  .piece-picker label { display:flex; align-items:center; gap:9px; padding:8px 10px; border-bottom:1px solid var(--line); }
+  .piece-picker .check { flex:none; }
+  .table-scroll { overflow-x:auto; }
+  .table-scroll table { min-width:690px; }
+  .settings-section { margin:12px 0; }
+  .settings-section > button { margin-top:12px; }
+  .cycle { max-height:320px; }
+  :focus-visible { outline:2px solid var(--coral); outline-offset:3px; }
+  .file-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+  .file-tile { padding:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); text-align:left; cursor:pointer; font:500 14px Outfit,sans-serif; }
+  .file-tile img, .file-tile video { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#211b17; pointer-events:none; }
+  .file-tile span { display:block; padding:10px; overflow-wrap:anywhere; }
+  #file-viewer { width:min(1000px,94vw); max-width:94vw; max-height:94vh; border:0; border-radius:16px; padding:18px; background:var(--card); color:var(--ink); }
+  #file-viewer::backdrop { background:rgba(20,15,12,.8); }
+  #file-viewer .viewer-media { display:grid; place-items:center; background:#171310; border-radius:10px; overflow:hidden; margin:12px 0; }
+  #file-viewer .viewer-media img, #file-viewer .viewer-media video { max-width:100%; max-height:68vh; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Detalls by Mara</strong><span>Panel del escaparate</span></div>
+  <a class="ghost" href="/">Ver la tele</a>
+</header>
+<nav id="tabs">
+  <button type="button" data-tab="bucle">Bucle</button>
+  <button type="button" data-tab="biblioteca">Biblioteca</button>
+  <button type="button" data-tab="crear">Crear contenido</button>
+  <button type="button" data-tab="archivos">Archivos de GitHub</button>
+  <button type="button" data-tab="pantalla">Plantillas</button>
+  <button type="button" data-tab="ajustes">Ajustes</button>
+</nav>
+<div id="statusline"></div>
+<main id="app"></main>
+<div id="toast" class="toast"></div>
+<script>
+let data = null;
+const asked = new URLSearchParams(location.search).get('tab');
+let tab = ['bucle', 'biblioteca', 'crear', 'archivos', 'pantalla', 'ajustes'].includes(asked) ? asked : 'bucle';
+let createType = 'imagen';
+let lastCreated = '';
+let selected = new Set();
+let query = '';
+let typeFilter = 'todos';
+let sort = 'sitio';
+let stateFilter = 'activas';
+let editorId = null;
+let showAd = false;
+let loopDraft = [];
+let dirtyLoop = false;
+let layoutId = 'mitad';
+let layoutDraft = null;
+let dirtyLayout = false;
+let dragging = false;
+let dragReg = null;
+let dragBlock = null;
+let stamp = '';
+let draftPreview = null;
+let cycleIndex = 0, cyclePlaying = false, cycleTimer, previewDebounce, previewVersion = 0, editorFromBlock = false, editorBlockIndex = -1;
+let sampleId = '';
+
+const TYPE = {tienda:'Tienda', instagram:'Instagram', facebook:'Facebook', video:'Vídeo', imagen:'Imagen', anuncio:'Anuncio'};
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function toast(text) {
+  const node = document.getElementById('toast');
+  node.textContent = text;
+  node.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => node.classList.remove('on'), 2400);
+}
+async function api(path, body) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body || {})
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || 'No se ha podido guardar');
+  return payload;
+}
+function templateOptions(current, includeEmpty) {
+  let html = includeEmpty ? `<option value=""${current ? '' : ' selected'}>La de cada pieza</option>` : '';
+  (data.templates || []).forEach((item) => {
+    html += `<option value="${esc(item.id)}"${item.id === current ? ' selected' : ''}>${esc(item.name)}</option>`;
+  });
+  return html;
+}
+function sourceOptions(current) {
+  const list = [['tienda','Piezas de la tienda'],['instagram','Instagram'],['instagram_video','Vídeos de Instagram'],['facebook','Facebook'],['video','Vídeos'],['imagen','Imágenes'],['anuncio','Anuncios'],['todos','Cualquier tipo']];
+  return list.map(([value, label]) => `<option value="${value}"${value === current ? ' selected' : ''}>${label}</option>`).join('');
+}
+function pickOptions(current) {
+  return [['orden','En orden'],['aleatorio','Al azar'],['fijos','Elegir publicaciones'],['recientes','Últimas publicaciones']].map(([value, label]) => `<option value="${value}"${value === current ? ' selected' : ''}>${label}</option>`).join('');
+}
+function anuncioOptions(current) {
+  let html = `<option value=""${current ? '' : ' selected'}>Ninguno</option>`;
+  (data.items || []).filter((item) => item.type === 'anuncio' && !item.deleted).forEach((item) => {
+    html += `<option value="${esc(item.id)}"${item.id === current ? ' selected' : ''}>${esc(item.title || item.id)}</option>`;
+  });
+  return html;
+}
+function namesFor(ids) {
+  const map = {};
+  (data.items || []).forEach((item) => { map[item.id] = item.title || item.id; });
+  return (ids || []).map((id) => map[id] || id).join(', ');
+}
+
+function paintStatus() {
+  if (!data) return;
+  const status = data.status || {};
+  const onAir = (data.cycle || []).length;
+  document.getElementById('statusline').textContent =
+    (status.message || '') + ' · ' + (status.instagram || '') + ' · ' + (status.facebook || '') + ' · En este pase: ' + onAir;
+  document.querySelectorAll('#tabs button').forEach((button) => button.classList.toggle('on', button.dataset.tab === tab));
+}
+
+function stats() {
+  const items = data.items || [];
+  const count = (type) => items.filter((item) => item.type === type && !item.deleted).length;
+  return `<div class="stats">
+    <div class="stat"><em>En este pase</em><strong>${(data.cycle || []).length}</strong></div>
+    <div class="stat"><em>Tienda</em><strong>${count('tienda')}</strong></div>
+    <div class="stat"><em>Instagram</em><strong>${count('instagram')}</strong></div>
+    <div class="stat"><em>Facebook</em><strong>${count('facebook')}</strong></div>
+  </div>`;
+}
+
+function blockItems(block) {
+  return (data.items || []).filter(item => !item.deleted && (block.source === 'todos' ||
+    (block.source === 'instagram_video' ? item.type === 'instagram' && item.video : item.type === block.source)));
+}
+function blockSelection(block, index) {
+  const items = blockItems(block);
+  const ids = block.element_ids || [];
+  if (block.pick !== 'fijos') return '';
+  return `<label class="field">Publicaciones del bloque</label>
+    <div class="piece-picker" data-fixed-group="${index}">${items.map(item => `<label><input class="check" type="checkbox" data-fixed="${index}" value="${esc(item.id)}"${ids.includes(item.id) ? ' checked' : ''}><span>${esc(item.title || item.id)}</span></label>`).join('') || '<p class="help">Todavía no hay piezas de este tipo.</p>'}</div>
+    <div class="row"><button type="button" class="tiny ghost" data-act="block-all" data-i="${index}">Todas</button><button type="button" class="tiny ghost" data-act="block-none" data-i="${index}">Ninguna</button></div>
+    <div class="row">${items.filter(item => ids.includes(item.id)).map(item => `<button type="button" class="tiny ghost" data-act="edit-block-item" data-i="${index}" data-id="${esc(item.id)}">Editar ${esc(item.title || item.id)}</button>`).join('')}</div>`;
+}
+function cycleSlides() { return draftPreview ? draftPreview.items || [] : data.cycle || []; }
+function sendBlockPreview(frame) {
+  const box = frame.parentElement;
+  const select = box.querySelector('select');
+  const slides = cycleSlides().filter(slide => slide.block_id === frame.dataset.blockPreview);
+  const previous = select.value;
+  select.innerHTML = slides.map((slide, i) => `<option value="${i}">${esc(slide.title || 'Sin título')}</option>`).join('') || '<option>Sin elementos en este bloque</option>';
+  if (slides[Number(previous)]) select.value = previous;
+  frame.contentWindow.postMessage({type:'layout-preview', slide:slides[Number(select.value)] || null, muted:true}, location.origin);
+}
+function sendCyclePreview() {
+  document.querySelectorAll('[data-block-preview]').forEach(sendBlockPreview);
+  const slides = cycleSlides();
+  cycleIndex = Math.max(0, Math.min(cycleIndex, slides.length - 1));
+  const frame = document.getElementById('cycle-frame');
+  if (!frame) return;
+  if (slides[cycleIndex]) frame.contentWindow.postMessage({type:'layout-preview', slide:slides[cycleIndex]}, location.origin);
+  const label = document.getElementById('cycle-label');
+  if (label) label.textContent = slides.length ? `${cycleIndex + 1} / ${slides.length} · ${slides[cycleIndex].title || 'Sin título'}` : 'Sin elementos';
+}
+function queueCyclePreview() {
+  clearTimeout(previewDebounce);
+  const version = ++previewVersion;
+  previewDebounce = setTimeout(async () => {
+    try {
+      const result = await api('/api/program/preview', {loop:clone(loopDraft)});
+      if (version !== previewVersion || tab !== 'bucle') return;
+      draftPreview = result;
+      const list = document.getElementById('cycle-list');
+      if (list) list.innerHTML = cycleRows();
+      sendCyclePreview();
+    } catch (error) { toast(error.message); }
+  }, 350);
+}
+function cycleRows() {
+  return cycleSlides().map((slide, index) => `<li><b>${index + 1}</b><button type="button" class="tiny ghost" data-act="cycle-select" data-i="${index}">${esc(slide.title || 'Sin título')}<br><small>${esc(TYPE[slide.type] || slide.type)} · ${esc(slide.block || '')}</small></button><span>${slide.duration}s</span></li>`).join('') || '<li>Sin elementos.</li>';
+}
+function pageHeading(title, description) {
+  return `<div class="page-head"><h1>${title}</h1><p class="help">${description}</p></div>`;
+}
+function paintBucle() {
+  const blocks = loopDraft.map((block, index) => `<article class="block" data-index="${index}" style="grid-template-columns:28px minmax(0,1fr)">
+    <div class="handle" data-drag="${index}" title="Arrastrar">↕</div>
+    <div>
+      <div class="grid2">
+        <div><label class="field">Nombre del bloque</label><input data-i="${index}" data-field="label" value="${esc(block.label)}"></div>
+        <div><label class="field">De dónde salen</label><select data-i="${index}" data-field="source">${sourceOptions(block.source)}</select></div>
+      </div>
+      <div class="grid3">
+        <div><label class="field">Cómo se eligen</label><select data-i="${index}" data-field="pick">${pickOptions(block.pick)}</select></div>
+        <div><label class="field">${block.pick === 'recientes' ? 'Cuántos (0 o 1 = la última)' : 'Cuántos (0 = todos)'}</label><input data-i="${index}" data-field="count" type="number" min="0" max="500" value="${Number(block.count) || 0}"></div>
+        <div><label class="field">Segundos (0 = el de cada uno)</label><input data-i="${index}" data-field="duration" type="number" min="0" max="180" value="${Number(block.duration) || 0}"></div>
+      </div>
+      <details class="options"><summary>Plantilla y anuncios intercalados</summary><div class="grid3">
+        <div><label class="field">Plantilla del bloque</label><select data-i="${index}" data-field="template">${templateOptions(block.template, true)}</select></div>
+        <div><label class="field">Cada cuántos, meter un anuncio (0 = no)</label><input data-i="${index}" data-field="break_every" type="number" min="0" max="30" value="${Number(block.break_every) || 0}"></div>
+        <div><label class="field">Qué anuncio se mete</label><select data-i="${index}" data-field="break_id">${anuncioOptions((block.break_ids || [])[0] || '')}</select></div>
+      </div>
+      </details>
+      ${blockSelection(block, index)}
+      ${block.source === 'anuncio' && block.pick !== 'fijos' ? `<div class="row">${blockItems(block).map(item => `<button type="button" class="tiny ghost" data-act="edit-block-item" data-i="${index}" data-id="${esc(item.id)}">Editar ${esc(item.title || item.id)}</button>`).join('')}</div>` : ''}
+      ${editorFromBlock && editorBlockIndex === index ? editorHtml() : ''}
+      <div class="row">
+        <button type="button" class="tiny ghost" data-act="up" data-i="${index}">Subir</button>
+        <button type="button" class="tiny ghost" data-act="down" data-i="${index}">Bajar</button>
+        <button type="button" class="tiny warn" data-act="del-block" data-i="${index}">Quitar bloque</button>
+      </div>
+    </div>
+    <div class="block-preview" style="grid-column:2;min-width:0"><label class="field">Vista previa del bloque</label><select aria-label="Publicación para previsualizar" onchange="sendBlockPreview(this.nextElementSibling)"></select><iframe loading="lazy" title="Vista previa del bloque" data-block-preview="${esc(block.id)}" src="/?preview=1" onload="sendBlockPreview(this)" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px"></iframe></div>
+  </article>`).join('');
+  document.getElementById('app').innerHTML = `${pageHeading('Bucle', 'Ordena los bloques de arriba abajo. Guarda los cambios para aplicarlos en la tele.')}
+  <div>
+    <section class="card grow">
+      <div class="row">
+        <button type="button" class="solid" data-act="add-block">Añadir bloque</button>
+        <button type="button" class="tiny ghost" data-act="open-create">Crear foto, vídeo o anuncio</button>
+        <button type="button" class="solid coral" data-act="save-loop">Guardar bucle</button>
+        ${dirtyLoop ? '<button type="button" class="tiny ghost" data-act="discard-loop">Descartar</button>' : ''}
+      </div>
+      <style>@media(min-width:1050px){#blocks .block{grid-template-columns:28px minmax(0,1fr) minmax(200px,36%) !important}#blocks .block > div:last-child{grid-column:3!important}}</style>
+      <div id="blocks">${blocks || '<p class="help">Todavía no hay bloques.</p>'}</div>
+    </section>
+    <details class="card" style="margin-top:14px"><summary>Ver el pase completo</summary>
+      <iframe id="cycle-frame" title="Vista previa de la pantalla" src="/?preview=1" onload="sendCyclePreview()" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px"></iframe>
+      <p class="help" id="cycle-label"></p>
+      <div class="row"><button type="button" class="tiny" data-act="cycle-prev">Anterior</button><button type="button" class="tiny" data-act="cycle-play">${cyclePlaying ? 'Pausar' : 'Reproducir'}</button><button type="button" class="tiny" data-act="cycle-next">Siguiente</button></div>
+      <h3>Orden de este pase</h3>
+      <p class="help">${draftPreview ? `Vista previa del borrador · ${draftPreview.seconds}s` : 'Pase guardado'}</p>
+      <ol class="cycle" id="cycle-list">${cycleRows()}</ol>
+    </details>
+  </div>`;
+  if (dirtyLoop) queueCyclePreview();
+}
+
+function filtered() {
+  const q = query.trim().toLowerCase();
+  let rows = (data.items || []).map((item, index) => ({item, index}));
+  rows = rows.filter(({item}) => {
+    if (stateFilter === 'eliminadas') {
+      if (!item.deleted) return false;
+    } else if (stateFilter !== 'todas' && item.deleted) return false;
+    if (stateFilter === 'pase' && !(item.enabled && item.ready)) return false;
+    if (stateFilter === 'ocultas' && (item.deleted || item.enabled)) return false;
+    if (typeFilter === 'instagram_video' && !(item.type === 'instagram' && item.video)) return false;
+    if (typeFilter !== 'todos' && typeFilter !== 'instagram_video' && item.type !== typeFilter) return false;
+    if (!q) return true;
+    return ((item.title || '') + ' ' + (item.text || '') + ' ' + (item.price || '')).toLowerCase().indexOf(q) >= 0;
+  });
+  const priceOf = (item) => {
+    const number = parseFloat(String(item.price || '').replace(/[^\d,.-]/g, '').replace(',', '.'));
+    return isNaN(number) ? -1 : number;
+  };
+  rows.sort((a, b) => {
+    if (sort === 'recientes') return (Number(b.item.published_at) || 0) - (Number(a.item.published_at) || 0) || a.index - b.index;
+    if (sort === 'nombre') return (a.item.title || '').localeCompare(b.item.title || '', 'es');
+    if (sort === 'precio') return priceOf(b.item) - priceOf(a.item);
+    if (sort === 'tipo') return (a.item.type || '').localeCompare(b.item.type || '') || (a.item.title || '').localeCompare(b.item.title || '', 'es');
+    if (sort === 'duracion') return (Number(a.item.duration) || 0) - (Number(b.item.duration) || 0);
+    return a.index - b.index;
+  });
+  return rows;
+}
+
+function libraryRows() {
+  const rows = filtered();
+  if (!rows.length) return '<tr><td colspan="8">No hay piezas con este filtro.</td></tr>';
+  return rows.map(({item}) => {
+    const edited = item.overrides && Object.keys(item.overrides).length;
+    const thumb = item.image ? `<img src="${esc(item.image)}" alt="">` : `<div class="ph">${esc(TYPE[item.type] || '')}</div>`;
+    return `<tr class="rowlink" data-open="${esc(item.id)}">
+      <td><input class="check" type="checkbox" data-pick="${esc(item.id)}"${selected.has(item.id) ? ' checked' : ''}></td>
+      <td>${thumb}</td>
+      <td><span class="badge">${esc(TYPE[item.type] || item.type)}</span> ${edited ? '<span class="badge edit">editado</span>' : ''} ${item.ready ? '' : '<span class="badge">sin foto</span>'}</td>
+      <td><b>${esc(item.title || 'Sin título')}</b><br><span style="color:var(--muted)">${esc((item.text || '').slice(0, 90))}</span></td>
+      <td>${esc(item.price || '')}</td>
+      <td>${item.duration ? item.duration + 's' : 'auto'}</td>
+      <td>${esc(item.template || 'auto')}</td>
+      <td><label class="switch"><input type="checkbox" data-toggle="${esc(item.id)}"${item.enabled ? ' checked' : ''}><i></i></label></td>
+    </tr>`;
+  }).join('');
+}
+
+function editorHtml() {
+  const item = (data.items || []).find((row) => row.id === editorId);
+  if (!item) return '';
+  const field = (key, label, value, extra) => `<label class="field">${label}</label><input id="f-${key}" value="${esc(value || '')}" ${extra || ''}>`;
+  return `<aside class="drawer">
+    <div class="row"><button type="button" class="tiny ghost" data-act="close-editor">Cerrar</button><button type="button" class="solid" data-act="save-editor">Guardar pieza</button></div>
+    <p class="help">${esc(TYPE[item.type] || item.type)} · ${esc(item.id)}</p>
+    ${field('title', 'Nombre', item.title)}
+    <label class="field">Texto</label><textarea id="f-text">${esc(item.text || '')}</textarea>
+    <div class="grid2">
+      ${field('price', 'Precio', item.price)}
+      ${field('kicker', 'Antetítulo', item.kicker)}
+    </div>
+    <div class="grid2">
+      ${field('handle', 'Usuario', item.handle)}
+      ${field('when', 'Línea pequeña', item.when)}
+    </div>
+    ${field('qr_url', 'Enlace del QR', item.qr_url)}
+    ${field('qr_title', 'Título del QR', item.qr_title)}
+    ${field('qr_hint', 'Texto del QR', item.qr_hint)}
+    <div class="grid3">
+      <div><label class="field">Segundos (0 = auto)</label><input id="f-duration" type="number" min="0" max="180" value="${Number(item.duration) || 0}"></div>
+      <div><label class="field">Plantilla</label><select id="f-template">${templateOptions(item.template, true)}</select></div>
+      <div><label class="field">Foto</label><select id="f-fit"><option value="cover"${item.fit === 'portrait' ? '' : ' selected'}>Llenar</option><option value="portrait"${item.fit === 'portrait' ? ' selected' : ''}>Entera</option></select></div>
+    </div>
+    <p class="help">Si cambias el nombre, el texto o el precio, la próxima vez que traiga la web o las redes se queda tu versión.</p>
+    <button type="button" class="tiny ghost" data-act="reset-fields">Volver al texto original</button>
+  </aside>`;
+}
+
+function paintLibrary() {
+  const ig = (data.status && data.status.instagram) || '';
+  const fb = (data.status && data.status.facebook) || '';
+  const banner = `<div class="banner">${esc(ig)} ${esc(fb)} Las piezas de la tienda salen de la web. Los vídeos, las fotos y los anuncios los añades aquí.</div>`;
+  const ad = showAd ? `<form id="ad-form" class="card" style="margin-bottom:12px">
+    <h2 style="font-family:Newsreader,Georgia,serif;margin:0">Anuncio en pantalla</h2>
+    <label class="field">Título</label><input name="title" required>
+    <label class="field">Texto</label><textarea name="text"></textarea>
+    <div class="grid3">
+      <div><label class="field">Precio</label><input name="price"></div>
+      <div><label class="field">Segundos</label><input name="duration" type="number" min="0" max="180" value="12"></div>
+      <div><label class="field">Plantilla</label><select name="template">${templateOptions('anuncio', false)}</select></div>
+    </div>
+    <div class="row"><button class="solid" type="submit">Crear anuncio</button><button type="button" class="tiny ghost" data-act="hide-ad">Cancelar</button></div>
+  </form>` : '';
+  document.getElementById('app').innerHTML = `${pageHeading('Biblioteca', 'Busca una pieza y pulsa su nombre para editarla. Marca varias para añadirlas juntas al bucle.')}
+  <div class="card" style="margin-bottom:12px">
+    <div class="row"><button type="button" class="solid" data-act="open-create">Crear contenido</button></div>
+    <details class="options"><summary>Importar publicaciones</summary><div class="toolbar">
+      <button type="button" class="tiny" data-act="sync" data-what="web">Traer la web</button>
+      <button type="button" class="tiny" data-act="sync" data-what="instagram">Traer Instagram</button>
+      <button type="button" class="tiny" data-act="sync" data-what="facebook">Traer Facebook</button>
+
+    </div>
+    <div style="margin-top:12px">
+      <div class="row">
+        <input id="import-url" placeholder="O pega un enlace de una publicación de Instagram" style="max-width:420px">
+        <button type="button" class="tiny ghost" data-act="import-url">Traer ese enlace</button>
+      </div>
+    </div></details>
+  </div>
+  ${ad}
+  <div class="card">
+    <div class="toolbar">
+      <input id="q" placeholder="Buscar nombre, texto o precio" value="${esc(query)}" style="max-width:280px">
+      <select id="type-filter">${[['todos','Todos los tipos'],['tienda','Tienda'],['instagram','Instagram'],['instagram_video','Vídeos de Instagram'],['facebook','Facebook'],['video','Vídeos'],['imagen','Imágenes'],['anuncio','Anuncios']].map(([v,l]) => `<option value="${v}"${typeFilter===v?' selected':''}>${l}</option>`).join('')}</select>
+      <select id="state-filter">${[['activas','En la biblioteca'],['pase','Listas para salir'],['ocultas','Ocultas'],['eliminadas','Eliminadas'],['todas','Todas']].map(([v,l]) => `<option value="${v}"${stateFilter===v?' selected':''}>${l}</option>`).join('')}</select>
+      <select id="sort">${[['sitio','Orden de origen'],['recientes','Más recientes'],['nombre','Nombre'],['precio','Precio'],['tipo','Tipo'],['duracion','Duración']].map(([v,l]) => `<option value="${v}"${sort===v?' selected':''}>${l}</option>`).join('')}</select>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr>
+        <th><input class="check" type="checkbox" id="pick-all"></th>
+        <th></th><th>Tipo</th><th>Pieza</th><th>Precio</th><th>Duración</th><th>Plantilla</th><th>Sale</th>
+      </tr></thead>
+      <tbody id="lib">${libraryRows()}</tbody>
+    </table></div>
+    ${selected.size ? `<div class="bulk" id="bulk"><b>${selected.size} elegidas</b>
+      <button type="button" class="tiny" data-act="bulk-on">Activar</button>
+      <button type="button" class="tiny" data-act="bulk-off">Ocultar</button>
+      <input id="bulk-duration" type="number" min="0" max="180" placeholder="segundos" style="width:110px">
+      <button type="button" class="tiny" data-act="bulk-duration">Poner duración</button>
+      <select id="bulk-template" style="width:160px">${templateOptions('', true)}</select>
+      <button type="button" class="tiny" data-act="bulk-template">Poner plantilla</button>
+      <button type="button" class="tiny" data-act="bulk-block">Crear bloque con estas</button>
+      <button type="button" class="tiny warn" data-act="bulk-delete">Eliminar</button>
+    </div>` : ''}
+  </div>
+  ${editorHtml()}`;
+}
+
+function paintCreate() {
+  const isAd = createType === 'anuncio';
+  const accept = createType === 'video' ? '.mp4,.webm,.mov,.m4v' : '.jpg,.jpeg,.png,.webp';
+  document.getElementById('app').innerHTML = `${pageHeading('Crear contenido', 'Elige una foto, un vídeo o un anuncio. Después de guardarlo podrás añadirlo al bucle.')}
+    <section class="card" style="max-width:760px">
+      <div class="row">${[['imagen','Foto'],['video','Vídeo'],['anuncio','Anuncio de texto']].map(([v,l]) => `<button type="button" class="${createType === v ? 'solid coral' : 'tiny ghost'}" data-act="create-type" data-type="${v}">${l}</button>`).join('')}</div>
+      <form id="create-form" style="margin-top:14px">
+        ${isAd ? '<p class="help">El anuncio se muestra con una plantilla de texto. No necesita archivo.</p>' : `<label class="field">Seleccionar ${createType === 'video' ? 'vídeo' : 'foto'} del ordenador</label>
+          <input name="file" type="file" accept="${accept}" required>
+          <p class="help">Pulsa Seleccionar archivo y elige un archivo de tu equipo. ${createType === 'video' ? 'Recomendado MP4 con H.264 o WebM.' : 'JPG, PNG o WebP.'} Máximo 250 MB. Se guarda en data/uploads.</p>
+          <div id="file-preview"></div>`}
+        <label class="field">Nombre en pantalla</label><input name="title" required maxlength="140" placeholder="Nombre de la pieza o anuncio">
+        <label class="field">Descripción</label><textarea name="text" maxlength="600" placeholder="Texto que se mostrará en la tele"></textarea>
+        <details class="options"><summary>Duración, precio y plantilla</summary><div class="grid3"><div><label class="field">Precio opcional</label><input name="price"></div>
+          <div><label class="field">Duración en segundos</label><input name="duration" type="number" min="0" max="180" value="20"></div>
+          <div><label class="field">Plantilla</label><select name="template">${templateOptions(isAd ? 'anuncio' : '', true)}</select></div></div>
+        </details>
+        <button class="solid coral" type="submit">Guardar en Biblioteca</button>
+      </form>
+      ${lastCreated ? `<div class="row" style="margin-top:12px"><button type="button" class="tiny" data-act="use-created">Añadir la última pieza al bucle</button><button type="button" class="tiny ghost" data-act="open-library">Ver Biblioteca</button></div>` : ''}
+    </section>`;
+}
+
+function repoStatusText() {
+  const status = data.status || {};
+  return status.repo_checked_at ? `GitHub · última revisión ${esc(status.repo_checked_at)} · ${esc(status.repo || '')}` : esc(status.repo || 'Sin repositorio');
+}
+
+function paintFiles() {
+  const items = (data.items || []).filter(item => item.source === 'repo' && !item.deleted);
+  const folder = (title, video) => {
+    const files = items.filter(item => Boolean(item.video) === video);
+    return `<section class="card grow"><h2>${title}</h2><div class="file-grid">${files.length ? files.map(item =>
+      `<button type="button" class="file-tile" data-act="view-file" data-id="${esc(item.id)}">
+      ${video ? `<video src="${esc(item.image)}#t=0.1" preload="metadata" muted playsinline></video>` : `<img src="${esc(item.image)}" alt="" loading="lazy">`}
+      <span>${esc(item.title)}</span></button>`).join('') :
+      '<p class="help">Todavía no hay archivos sincronizados en esta carpeta.</p>'}</div></section>`;
+  };
+  document.getElementById('app').innerHTML = `${pageHeading('Archivos de GitHub', 'Las imágenes y los vídeos sincronizados aparecen también en Biblioteca y en el selector de cada bloque.')}
+    <p class="help">${repoStatusText()}</p><div class="row"><button type="button" class="tiny ghost" data-act="open-settings">Configurar repositorio</button>
+    ${data.config?.repo_url ? '<button type="button" class="tiny" data-act="sync" data-what="repo">Revisar ahora</button>' : ''}</div>
+    <div style="display:grid;gap:14px;margin-top:14px">${folder('Imágenes', false)}${folder('Vídeos', true)}</div>
+    <dialog id="file-viewer"><div class="row"><strong id="viewer-title" style="flex:1"></strong><button class="tiny ghost" data-act="close-file">Cerrar</button></div>
+    <div class="viewer-media"></div><div class="row"><button class="tiny ghost" data-act="prev-file">Anterior</button><button class="tiny ghost" data-act="next-file">Siguiente</button></div></dialog>`;
+  document.getElementById('file-viewer').addEventListener('close', event => event.target.querySelector('.viewer-media').replaceChildren());
+}
+
+let viewedFile = 0;
+function viewRepoFile(index) {
+  const files = (data.items || []).filter(item => item.source === 'repo' && !item.deleted);
+  if (!files.length) return;
+  viewedFile = (index + files.length) % files.length;
+  const item = files[viewedFile];
+  const dialog = document.getElementById('file-viewer');
+  document.getElementById('viewer-title').textContent = item.title;
+  const media = document.createElement(item.video ? 'video' : 'img');
+  media.src = item.image;
+  if (item.video) { media.controls = true; media.playsInline = true; }
+  else media.alt = item.title;
+  dialog.querySelector('.viewer-media').replaceChildren(media);
+  if (!dialog.open) dialog.showModal();
+}
+
+function paintScreen() {
+  const tpl = layoutDraft || {id:'', name:'', regions:[]};
+  const chips = (data.templates || []).map((item) => `<button type="button" class="tiny ${item.id === layoutId ? 'on' : ''}" data-act="pick-template" data-id="${esc(item.id)}">${esc(item.name)}</button>`).join('');
+  const regions = (tpl.regions || []).map((region, index) => `<details class="region-settings"><summary>${esc((data.roles || {})[region.role] || region.role)} · ${region.w}% × ${region.h}%</summary>
+    ${region.role === 'custom' ? `<label class="field">Texto</label><input data-region="${esc(region.id)}" data-prop="value" value="${esc(region.value || '')}">` : ''}
+    <div class="grid2">${['x','y','w','h'].map(key => `<div><label class="field">${({x:'Izquierda',y:'Arriba',w:'Ancho',h:'Alto'})[key]} (%)</label><input type="number" min="0" max="100" step="0.1" data-region="${esc(region.id)}" data-prop="${key}" value="${region[key]}"></div>`).join('')}</div>
+    <label class="field">Alineación</label><select data-region="${esc(region.id)}" data-prop="align"><option value="" ${region.align === 'center' ? '' : 'selected'}>Izquierda</option><option value="center" ${region.align === 'center' ? 'selected' : ''}>Centro</option></select>
+    <label class="field">Color de texto</label><select data-region="${esc(region.id)}" data-prop="tone"><option value="">Oscuro</option><option value="light" ${region.tone === 'light' ? 'selected' : ''}>Claro</option></select>
+    ${region.role === 'media' ? `<label class="field">Sombra</label><select data-region="${esc(region.id)}" data-prop="scrim">${[['','Sin sombra'],['bottom','Inferior'],['full','Completa']].map(([v,l]) => `<option value="${v}" ${region.scrim === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}
+    <div class="row"><button type="button" class="tiny ghost" data-act="layer-back" data-index="${index}">Enviar atrás</button>
+    <button type="button" class="tiny ghost" data-act="layer-front" data-index="${index}">Traer delante</button>
+    <button type="button" class="tiny warn" data-act="del-region" data-id="${esc(region.id)}">Quitar</button></div></details>`).join('');
+  const boxes = (tpl.regions || []).map((region) => `<div class="reg" data-id="${esc(region.id)}" style="left:${region.x}%;top:${region.y}%;width:${region.w}%;height:${region.h}%"><b>${esc((data.roles || {})[region.role] || region.role)}</b></div>`).join('');
+  const roleSelect = Object.keys(data.roles || {}).map((role) => `<option value="${esc(role)}">${esc(data.roles[role])}</option>`).join('');
+  document.getElementById('app').innerHTML = `${pageHeading('Plantillas', dirtyLayout ? 'Hay cambios de diseño sin guardar.' : 'Elige una plantilla. Arrastra las cajas para moverlas y usa las esquinas para cambiar su tamaño.')}
+  <p class="help">${repoStatusText()}</p>
+  <div class="chips">${chips}<button type="button" class="tiny ghost" data-act="dup-template">Duplicar</button></div>
+  <div class="layout-wrap">
+    <div class="card"><div id="layout-stage">${boxes}</div>
+      <label class="field">Pieza para previsualizar</label>
+      <select id="sample-item">${(data.items || []).filter(item => item.ready && !item.deleted).map(item => `<option value="${esc(item.id)}" ${item.id === sampleId ? 'selected' : ''}>${esc(item.title || item.id)}</option>`).join('')}</select>
+      <iframe title="Vista previa de plantilla" class="screen-preview" id="screen-preview" src="/?preview=1" onload="sendScreenPreview()"></iframe>
+    </div>
+    <div class="card">
+      <label class="field">Nombre de la plantilla</label>
+      <input id="layout-name" value="${esc(tpl.name || '')}">
+      <label class="field">Añadir una caja</label>
+      <div class="row"><select id="new-role">${roleSelect}</select><button type="button" class="tiny" data-act="add-region">Añadir</button></div>
+      <div style="margin-top:10px">${regions}</div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="solid coral" data-act="save-layout">Guardar plantilla</button>
+        <button type="button" class="tiny ghost" data-act="reset-template">Volver a la original</button>
+      </div>
+
+    </div>
+  </div>`;
+}
+
+function paintSettings() {
+  const cfg = data.config || {};
+  const rapid = data.rapid_instagram || {};
+  const nextScan = rapid.next_at ? new Date(rapid.next_at * 1000).toLocaleString('es-ES') : 'Al iniciar el servidor';
+  document.getElementById('app').innerHTML = `${pageHeading('Ajustes', 'Configura la reproducción, las importaciones y la conexión de la Raspberry.')}
+  <div class="split">
+    <section class="card grow">
+      <details class="settings-section"><summary>WiFi de la Raspberry</summary>
+      <p class="help">Conecta la Raspberry desde el menú de red de Raspberry Pi OS. La contraseña se guarda en la Raspberry.</p></details>
+      <details class="settings-section" open><summary>Instagram</summary>
+      <p class="help">${rapid.enabled ? `RapidAPI activa · ${Number(rapid.remaining)} consultas locales disponibles en la ventana de 31 días. Próxima consulta a partir de ${esc(nextScan)}.` : 'RapidAPI no está configurada.'} Los vídeos se guardan en la biblioteca y se consultan como máximo una vez cada 24 horas.</p>
+      <button type="button" class="tiny ghost" data-act="sync" data-what="instagram">Comprobar Instagram</button></details>
+      <details class="settings-section"><summary>Repositorio</summary>
+      <p class="help">Se revisa cada cinco minutos. Sube playlist.json y las carpetas imagenes y videos. Si el archivo incluye program.loop, GitHub controla el orden del bucle.</p>
+      <label class="field">Dirección</label>
+      <input id="repo-url" value="${esc(cfg.repo_url || '')}" placeholder="https://github.com/...">
+      <label class="field">Rama</label>
+      <input id="repo-branch" value="${esc(cfg.repo_branch || 'main')}">
+      <button type="button" class="solid" data-act="save-repo">Guardar repositorio</button></details>
+    </section>
+    <section class="card grow">
+      <h2 style="font-family:Newsreader,Georgia,serif;margin-top:0">Reproducción</h2>
+      <p class="help">Se usa cuando la pieza y el bloque están en 0 segundos.</p>
+      <label class="field">Segundos</label>
+      <input id="set-seconds" type="number" min="5" max="180" value="${Number(cfg.seconds) || 20}">
+      <label class="field">Volumen de los vídeos</label>
+      <input id="set-volume" type="number" min="0" max="100" value="${Number(cfg.volume) || 0}">
+      <label class="field"><input id="set-price" type="checkbox" ${cfg.show_price === false ? '' : 'checked'} style="width:auto"> Enseñar precios</label>
+      <button type="button" class="solid" data-act="save-screen">Guardar pantalla</button>
+      <p class="help" style="margin-top:16px">${esc((data.status || {}).repo || '')}</p>
+    </section>
+  </div>`;
+}
+
+function paint() {
+  if (!data) {
+    document.getElementById('app').innerHTML = '<p class="help">Cargando…</p>';
+    return;
+  }
+  if (tab === 'bucle') paintBucle();
+  else if (tab === 'crear') paintCreate();
+  else if (tab === 'archivos') paintFiles();
+  else if (tab === 'pantalla') paintScreen();
+  else if (tab === 'ajustes') paintSettings();
+  else paintLibrary();
+  paintStatus();
+}
+
+async function load(force) {
+  try {
+    const response = await fetch('/api/panel', {cache: 'no-store'});
+    if (!response.ok) throw new Error('panel');
+    data = await response.json();
+  } catch (error) {
+    toast('No llego al programa. Ábrelo con arrancar.bat.');
+    return;
+  }
+  const nextStamp = JSON.stringify({
+    status: data.status,
+    program: data.program,
+    config: data.config && data.config.config_revision,
+    pass: data.pass,
+    items: (data.items || []).map((item) => [item.id, item.title, item.text, item.price, item.enabled, item.deleted, item.duration, item.template, item.ready, item.fit])
+  });
+  const unchanged = nextStamp === stamp;
+  stamp = nextStamp;
+  if (!dirtyLoop) loopDraft = clone((data.program && data.program.loop) || []);
+  if (!dirtyLayout) {
+    const found = (data.templates || []).find((item) => item.id === layoutId) || (data.templates || [])[0];
+    if (found) {
+      layoutId = found.id;
+      layoutDraft = clone(found);
+    }
+  }
+  const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if (!force && tab === 'crear') { paintStatus(); return; }
+  if (!force && (unchanged || dragging || dirtyLoop || dirtyLayout || editorId || showAd || typing)) {
+    paintStatus();
+    return;
+  }
+  paint();
+}
+
+function numberValue(id, fallback) {
+  const node = document.getElementById(id);
+  const value = node ? Number(node.value) : fallback;
+  return isNaN(value) ? fallback : value;
+}
+function readBlocksFromDom() {
+  document.querySelectorAll('[data-i][data-field]').forEach((node) => {
+    const index = Number(node.dataset.i);
+    const field = node.dataset.field;
+    if (!loopDraft[index]) return;
+    if (field === 'break_id') {
+      loopDraft[index].break_ids = node.value ? [node.value] : [];
+      return;
+    }
+    if (field === 'label' || field === 'source' || field === 'pick' || field === 'template') loopDraft[index][field] = node.value;
+    else loopDraft[index][field] = Number(node.value) || 0;
+  });
+}
+
+async function saveLoop() {
+  readBlocksFromDom();
+  if (layoutNameBusy()) return;
+  try {
+    await api('/api/program', {loop: loopDraft});
+    dirtyLoop = false;
+    toast('Bucle guardado. La tele ya lo usa.');
+    await load(true);
+  } catch (error) {
+    toast(error.message);
+  }
+}
+function layoutNameBusy() { return false; }
+
+async function saveEditor() {
+  const item = (data.items || []).find((row) => row.id === editorId);
+  if (!item) return;
+  const body = {id: item.id};
+  ['title','text','price','kicker','handle','when','qr_url','qr_title','qr_hint'].forEach((key) => {
+    const node = document.getElementById(key === 'text' ? 'f-text' : 'f-' + key);
+    if (node) body[key] = node.value;
+  });
+  body.duration = numberValue('f-duration', 0);
+  body.template = document.getElementById('f-template').value;
+  body.fit = document.getElementById('f-fit').value;
+  try {
+    await api('/api/item', body);
+    toast('Pieza guardada.');
+    if (editorFromBlock) { editorId = null; editorFromBlock = false; draftPreview = null; }
+    await load(true);
+    if (tab === 'bucle') queueCyclePreview();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function bulk(body) {
+  body.ids = Array.from(selected);
+  if (!body.ids.length) return;
+  try {
+    await api('/api/items', body);
+    if (body.delete) selected.clear();
+    toast('Listo.');
+    await load(true);
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+document.getElementById('tabs').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-tab]');
+  if (!button) return;
+  if ((dirtyLoop || dirtyLayout) && !confirm('Hay cambios sin guardar. ¿Cambias de apartado igualmente?')) return;
+  tab = button.dataset.tab;
+  paint();
+});
+
+document.getElementById('app').addEventListener('click', async (event) => {
+  const act = event.target.closest('[data-act]');
+  if (event.target.closest('[data-pick], [data-toggle], label, input, select, textarea') && !act) return;
+  if (!act) {
+    const row = event.target.closest('[data-open]');
+    if (row && !event.target.closest('input, label, button, a')) {
+      editorId = row.dataset.open;
+      paint();
+    }
+    return;
+  }
+  const action = act.dataset.act;
+  if (action === 'view-file') {
+    viewRepoFile((data.items || []).filter(item => item.source === 'repo' && !item.deleted).findIndex(item => item.id === act.dataset.id)); return;
+  }
+  if (action === 'close-file') { document.getElementById('file-viewer').close(); return; }
+  if (action === 'prev-file' || action === 'next-file') { viewRepoFile(viewedFile + (action === 'next-file' ? 1 : -1)); return; }
+  if (action === 'cycle-select' || action === 'cycle-prev' || action === 'cycle-next') {
+    const n = cycleSlides().length;
+    if (n) cycleIndex = action === 'cycle-select' ? Number(act.dataset.i) : (cycleIndex + (action === 'cycle-next' ? 1 : -1) + n) % n;
+    sendCyclePreview(); return;
+  }
+  if (action === 'cycle-play') {
+    cyclePlaying = !cyclePlaying;
+    clearTimeout(cycleTimer);
+    const advance = () => {
+      if (!cyclePlaying) return;
+      const slides = cycleSlides();
+      cycleTimer = setTimeout(() => {
+        if (slides.length) cycleIndex = (cycleIndex + 1) % slides.length;
+        sendCyclePreview(); advance();
+      }, Math.max(3, Number((slides[cycleIndex] || {}).duration) || 20) * 1000);
+    };
+    if (cyclePlaying) advance();
+    act.textContent = cyclePlaying ? 'Pausar' : 'Reproducir'; return;
+  }
+  if (action === 'block-all' || action === 'block-none') {
+    const block = loopDraft[Number(act.dataset.i)];
+    block.element_ids = action === 'block-all' ? blockItems(block).map(item => item.id) : [];
+    dirtyLoop = true; draftPreview = null; paint(); return;
+  }
+  if (action === 'edit-block-item') {
+    editorId = act.dataset.id; editorFromBlock = true; editorBlockIndex = Number(act.dataset.i); paint();
+    document.querySelector('.drawer')?.scrollIntoView({behavior:'smooth', block:'start'}); return;
+  }
+  if (action === 'open-create') { tab = 'crear'; paint(); return; }
+  if (action === 'open-library') { tab = 'biblioteca'; paint(); return; }
+  if (action === 'open-settings') { tab = 'ajustes'; paint(); document.getElementById('repo-url').closest('details').open = true; document.getElementById('repo-url').focus(); return; }
+  if (action === 'create-type') { createType = act.dataset.type; paint(); return; }
+  if (action === 'use-created') {
+    loopDraft.push({id:'pieza-' + Date.now(), label:'Contenido personalizado', source:'todos', pick:'fijos', count:1, duration:0, template:'', element_ids:[lastCreated], break_every:0, break_ids:[]});
+    dirtyLoop = true; draftPreview = null; tab = 'bucle'; paint(); toast('Bloque añadido al borrador. Guarda el bucle para aplicarlo.'); return;
+  }
+  if (action === 'preview-loop') {
+    readBlocksFromDom();
+    try { draftPreview = await api('/api/program/preview', {loop:loopDraft}); paint(); }
+    catch (error) { toast(error.message); }
+    return;
+  }
+  if (action === 'close-editor') { editorId = null; editorFromBlock = false; paint(); }
+  else if (action === 'save-editor') saveEditor();
+  else if (action === 'show-ad') { showAd = true; paint(); }
+  else if (action === 'hide-ad') { showAd = false; paint(); }
+  else if (action === 'sync') {
+    try {
+      await api('/api/sync', {what: act.dataset.what});
+      toast('Ya estoy trayéndolo. Tarda un momento.');
+      setTimeout(() => load(false), 1500);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'import-url') {
+    try {
+      const result = await api('/api/import', {url: document.getElementById('import-url').value});
+      toast(result.message || 'Publicación añadida');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'add-block') {
+    readBlocksFromDom();
+    loopDraft.push({id:'bloque-' + Date.now(), label:'Nuevo bloque', source:'tienda', pick:'orden', count:0, duration:0, template:'', element_ids:[], break_every:0, break_ids:[]});
+    dirtyLoop = true; draftPreview = null;
+    paint();
+  }
+  else if (action === 'example-loop') {
+    loopDraft = [
+      {id:'ej-1', label:'5 piezas al azar', source:'tienda', pick:'aleatorio', count:5, duration:0, template:'', element_ids:[], break_every:0, break_ids:[]},
+      {id:'ej-2', label:'Vídeo personalizado', source:'video', pick:'orden', count:1, duration:0, template:'completa', element_ids:[], break_every:0, break_ids:[]},
+      {id:'ej-3', label:'8 piezas, 5 segundos', source:'tienda', pick:'aleatorio', count:8, duration:5, template:'', element_ids:[], break_every:0, break_ids:[]},
+      {id:'ej-4', label:'Una publicación de Instagram', source:'instagram', pick:'orden', count:1, duration:0, template:'mitad', element_ids:[], break_every:0, break_ids:[]}
+    ];
+    dirtyLoop = true; draftPreview = null;
+    paint();
+  }
+  else if (action === 'save-loop') saveLoop();
+  else if (action === 'discard-loop') { dirtyLoop = false; loopDraft = clone((data.program && data.program.loop) || []); paint(); }
+  else if (action === 'del-block') {
+    readBlocksFromDom();
+    loopDraft.splice(Number(act.dataset.i), 1);
+    dirtyLoop = true; draftPreview = null;
+    paint();
+  }
+  else if (action === 'up' || action === 'down') {
+    readBlocksFromDom();
+    const index = Number(act.dataset.i);
+    const next = action === 'up' ? index - 1 : index + 1;
+    if (next < 0 || next >= loopDraft.length) return;
+    const item = loopDraft[index];
+    loopDraft[index] = loopDraft[next];
+    loopDraft[next] = item;
+    dirtyLoop = true; draftPreview = null;
+    paint();
+  }
+  else if (action === 'reshuffle') {
+    try {
+      await api('/api/reshuffle', {});
+      toast('He barajado el pase.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'bulk-on') bulk({enabled:true});
+  else if (action === 'bulk-off') bulk({enabled:false});
+  else if (action === 'bulk-duration') bulk({duration:numberValue('bulk-duration', 0)});
+  else if (action === 'bulk-template') bulk({template:document.getElementById('bulk-template').value});
+  else if (action === 'bulk-delete') {
+    if (confirm('¿Eliminar las piezas elegidas? Las de la tienda y las redes se pueden recuperar en Eliminadas.')) bulk({delete:true});
+  }
+  else if (action === 'bulk-block') {
+    readBlocksFromDom();
+    const block = {id:'sel-' + Date.now(), label:'Selección', source:'todos', pick:'fijos', count:0, duration:0, template:'', element_ids:Array.from(selected), break_every:0, break_ids:[]};
+    const loop = clone((data.program && data.program.loop) || []).concat([block]);
+    try {
+      await api('/api/program', {loop});
+      dirtyLoop = false;
+      tab = 'bucle';
+      toast('Bloque creado con la selección.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'reset-fields') {
+    try {
+      await api('/api/item', {id: editorId, reset:['title','text','price','kicker','handle','when','qr_url','qr_title','qr_hint','fit']});
+      toast('He recuperado el texto original.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'pick-template') {
+    if (dirtyLayout && !confirm('Hay cambios sin guardar en esta plantilla.')) return;
+    layoutId = act.dataset.id;
+    dirtyLayout = false;
+    const found = (data.templates || []).find((item) => item.id === layoutId);
+    layoutDraft = found ? clone(found) : layoutDraft;
+    paint();
+  }
+  else if (action === 'add-region') {
+    const role = document.getElementById('new-role').value;
+    const count = layoutDraft.regions.length;
+    layoutDraft.regions.push({id: role + '-' + count + '-' + Date.now(), role, x: 6 + (count % 4) * 3, y: 6 + (count % 5) * 3, w: role === 'media' ? 42 : 28, h: role === 'media' ? 54 : 14});
+    dirtyLayout = true;
+    paint();
+  }
+  else if (action === 'del-region') {
+    layoutDraft.regions = layoutDraft.regions.filter((region) => region.id !== act.dataset.id);
+    dirtyLayout = true;
+    paint();
+  }
+  else if (action === 'layer-back' || action === 'layer-front') {
+    const index = Number(act.dataset.index);
+    const region = layoutDraft.regions.splice(index, 1)[0];
+    if (action === 'layer-back') layoutDraft.regions.unshift(region);
+    else layoutDraft.regions.push(region);
+    dirtyLayout = true;
+    paint();
+  }
+  else if (action === 'save-layout') {
+    layoutDraft.name = document.getElementById('layout-name').value || layoutDraft.name;
+    try {
+      await api('/api/template', layoutDraft);
+      dirtyLayout = false;
+      toast('Plantilla guardada.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'reset-template') {
+    try {
+      await api('/api/template', {reset: layoutId});
+      dirtyLayout = false;
+      toast('Plantilla original.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'dup-template') {
+    try {
+      await api('/api/template', {duplicate: layoutId});
+      dirtyLayout = false;
+      toast('Copia creada.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'save-repo') {
+    try {
+      await api('/api/config', {repo_url: document.getElementById('repo-url').value, repo_branch: document.getElementById('repo-branch').value});
+      toast('Repositorio guardado.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  else if (action === 'save-screen') {
+    try {
+      await api('/api/config', {seconds: numberValue('set-seconds', 20), volume: numberValue('set-volume', 40), show_price: document.getElementById('set-price').checked});
+      toast('Pantalla guardada. La tele ya lo usa.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+});
+
+document.getElementById('app').addEventListener('change', async (event) => {
+  const node = event.target;
+  if (node.matches('#create-form input[type=file]')) {
+    const file = node.files[0];
+    const preview = document.getElementById('file-preview');
+    if (preview) preview.textContent = file ? `${file.name} · ${(file.size/1048576).toFixed(1)} MB` : '';
+    const title = document.querySelector('#create-form [name=title]');
+    if (file && title && !title.value) title.value = file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+    return;
+  }
+  if (node.dataset.fixed !== undefined) {
+    loopDraft[Number(node.dataset.fixed)].element_ids = Array.from(node.closest('[data-fixed-group]').querySelectorAll('input:checked'), input => input.value);
+    dirtyLoop = true; draftPreview = null; paint(); return;
+  }
+  if (node.dataset.region && node.dataset.prop) {
+    updateRegion(node); return;
+  }
+  if (node.id === 'sample-item') { sendScreenPreview(); return; }
+  if (node.dataset.pick) {
+    if (node.checked) selected.add(node.dataset.pick);
+    else selected.delete(node.dataset.pick);
+    paint();
+    return;
+  }
+  if (node.id === 'pick-all') {
+    filtered().forEach(({item}) => { if (node.checked) selected.add(item.id); else selected.delete(item.id); });
+    paint();
+    return;
+  }
+  if (node.id === 'type-filter') { typeFilter = node.value; paint(); return; }
+  if (node.id === 'state-filter') { stateFilter = node.value; paint(); return; }
+  if (node.id === 'sort') { sort = node.value; paint(); return; }
+  if (node.dataset.toggle) {
+    try {
+      await api('/api/item', {id: node.dataset.toggle, enabled: node.checked});
+      toast(node.checked ? 'La tele ya la enseña' : 'La tele ya no la enseña');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  if (node.dataset.field) {
+    readBlocksFromDom();
+    dirtyLoop = true; draftPreview = null;
+    if (node.dataset.field === 'source') {
+      loopDraft[Number(node.dataset.i)].element_ids = [];
+    }
+    if (node.dataset.field === 'pick' || node.dataset.field === 'source') paint();
+    else queueCyclePreview();
+  }
+});
+
+document.getElementById('app').addEventListener('input', (event) => {
+  if (event.target.dataset.region && event.target.dataset.prop) { updateRegion(event.target); return; }
+  if (event.target.id === 'q') {
+    query = event.target.value;
+    const body = document.getElementById('lib');
+    if (body) body.innerHTML = libraryRows();
+    return;
+  }
+  if (event.target.dataset.field) {
+    readBlocksFromDom();
+    dirtyLoop = true; draftPreview = null;
+    queueCyclePreview();
+  }
+  if (event.target.id === 'layout-name') { layoutDraft.name = event.target.value; dirtyLayout = true; }
+});
+
+function updateRegion(node) {
+  const region = (layoutDraft.regions || []).find(r => r.id === node.dataset.region);
+  if (!region) return;
+  const prop = node.dataset.prop;
+  region[prop] = ['x','y','w','h'].includes(prop) ? Number(node.value) : node.value;
+  dirtyLayout = true;
+  const box = Array.from(document.querySelectorAll('.reg')).find(r => r.dataset.id === region.id);
+  if (box) {
+    box.style.left = region.x + '%'; box.style.top = region.y + '%';
+    box.style.width = region.w + '%'; box.style.height = region.h + '%';
+  }
+  sendScreenPreview();
+}
+
+function sendScreenPreview() {
+  const frame = document.getElementById('screen-preview');
+  const select = document.getElementById('sample-item');
+  if (!frame || !select || !layoutDraft) return;
+  sampleId = select.value;
+  const item = (data.items || []).find(r => r.id === sampleId);
+  if (!item) return;
+  frame.contentWindow.postMessage({type:'layout-preview', slide:{...item, layout:layoutDraft.regions}}, location.origin);
+}
+
+document.getElementById('app').addEventListener('submit', async (event) => {
+  if (event.target.id === 'create-form') {
+    event.preventDefault();
+    const form = event.target;
+    const fields = new FormData(form);
+    const button = form.querySelector('button[type=submit]');
+    const file = fields.get('file');
+    if (file && file.size > 249000000) { toast('El archivo supera el límite de 250 MB.'); return; }
+    button.disabled = true; button.textContent = 'Guardando…';
+    try {
+      let result;
+      if (createType === 'anuncio') {
+        result = await api('/api/element', {title:fields.get('title'), text:fields.get('text'), price:fields.get('price'), duration:Number(fields.get('duration') || 0), template:fields.get('template')});
+      } else {
+        const response = await fetch('/api/upload', {method:'POST', body:fields});
+        result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || `Error al subir (${response.status})`);
+      }
+      lastCreated = result.item.id;
+      toast('Guardado en Biblioteca.');
+      await load(true);
+    } catch (error) { toast(error.message || 'No se pudo guardar el archivo.'); }
+    finally { button.disabled = false; button.textContent = 'Guardar en Biblioteca'; }
+    return;
+  }
+  if (event.target.id === 'upload-form') {
+    event.preventDefault();
+    try {
+      const response = await fetch('/api/upload', {method:'POST', body: new FormData(event.target)});
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'No se ha subido');
+      toast('Ya está en la biblioteca.');
+      event.target.reset();
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+  if (event.target.id === 'ad-form') {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    try {
+      await api('/api/element', {title: form.get('title'), text: form.get('text'), price: form.get('price'), duration: Number(form.get('duration') || 0), template: form.get('template')});
+      showAd = false;
+      toast('Anuncio creado.');
+      await load(true);
+    } catch (error) { toast(error.message); }
+  }
+});
+
+document.addEventListener('pointerdown', (event) => {
+  const reg = event.target.closest('.reg');
+  if (reg && layoutDraft && tab === 'pantalla') {
+    const region = layoutDraft.regions.find((item) => item.id === reg.dataset.id);
+    const stage = document.getElementById('layout-stage');
+    if (!region || !stage) return;
+    const box = reg.getBoundingClientRect();
+    dragging = true;
+    dragReg = {
+      id: region.id,
+      mode: (box.right - event.clientX < 16 || box.bottom - event.clientY < 16) ? 'resize' : 'move',
+      x: region.x, y: region.y, w: region.w, h: region.h,
+      cx: event.clientX, cy: event.clientY,
+      rect: stage.getBoundingClientRect()
+    };
+    reg.setPointerCapture(event.pointerId);
+    return;
+  }
+  const handle = event.target.closest('[data-drag]');
+  if (handle && tab === 'bucle') {
+    dragging = true;
+    dragBlock = {index: Number(handle.dataset.drag), over: Number(handle.dataset.drag)};
+    handle.setPointerCapture(event.pointerId);
+  }
+});
+
+document.addEventListener('pointermove', (event) => {
+  if (dragReg) {
+    const region = layoutDraft.regions.find((item) => item.id === dragReg.id);
+    const node = Array.from(document.querySelectorAll('.reg')).find((el) => el.dataset.id === dragReg.id);
+    if (!region || !node) return;
+    const dx = (event.clientX - dragReg.cx) / dragReg.rect.width * 100;
+    const dy = (event.clientY - dragReg.cy) / dragReg.rect.height * 100;
+    if (dragReg.mode === 'move') {
+      region.x = Math.max(0, Math.min(100 - region.w, Math.round((dragReg.x + dx) * 10) / 10));
+      region.y = Math.max(0, Math.min(100 - region.h, Math.round((dragReg.y + dy) * 10) / 10));
+    } else {
+      region.w = Math.max(6, Math.min(100 - region.x, Math.round((dragReg.w + dx) * 10) / 10));
+      region.h = Math.max(4, Math.min(100 - region.y, Math.round((dragReg.h + dy) * 10) / 10));
+    }
+    node.style.left = region.x + '%';
+    node.style.top = region.y + '%';
+    node.style.width = region.w + '%';
+    node.style.height = region.h + '%';
+    dirtyLayout = true;
+  }
+  if (dragBlock) {
+    const rows = Array.from(document.querySelectorAll('#blocks .block'));
+    rows.forEach((row) => row.classList.remove('drop'));
+    const hit = rows.findIndex((row) => {
+      const box = row.getBoundingClientRect();
+      return event.clientY >= box.top && event.clientY <= box.bottom;
+    });
+    if (hit >= 0) {
+      dragBlock.over = hit;
+      rows[hit].classList.add('drop');
+    }
+  }
+});
+
+document.addEventListener('pointerup', () => {
+  if (dragReg) {
+    dragReg = null;
+    dragging = false;
+    paint();
+  }
+  if (dragBlock) {
+    const from = dragBlock.index;
+    const to = dragBlock.over;
+    dragBlock = null;
+    dragging = false;
+    if (from !== to) {
+      readBlocksFromDom();
+      const item = loopDraft.splice(from, 1)[0];
+      loopDraft.splice(to, 0, item);
+      dirtyLoop = true; draftPreview = null;
+    }
+    paint();
+  }
+});
+
+load(true);
+setInterval(() => load(false), 4000);
+</script>
+</body>
+</html>

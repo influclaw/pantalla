@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalls by Mara · Escaparate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,550;0,6..72,650;1,6..72,450&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1612;
+    --paper: #f3eee6;
+    --coral: #c85a45;
+    --muted: #6d6258;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #100e0c; color: var(--ink); overflow: hidden; }
+  body { font-family: "Newsreader", Palatino, Georgia, serif; }
+  #stage { position: fixed; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--screen-scale, 1)); background: var(--paper); overflow: hidden; }
+  .progress { position: fixed; inset: 0 0 auto 0; height: 5px; z-index: 8; background: rgba(255,255,255,.18); }
+  .progress span { display: block; height: 100%; width: 0; background: var(--coral); }
+  #repo-check { position:fixed; top:8px; right:10px; z-index:8; padding:1px 4px; border-radius:3px; background:rgba(38,32,28,.26); color:rgba(255,255,255,.77); font:10px Outfit,sans-serif; pointer-events:none; }
+  .region { position: absolute; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .region:not(.role-media):not(.role-qr) { padding: 3.6px 8px; }
+  .region.center { align-items: center; text-align: center; }
+  .region.light { color: #f6f1ea; }
+  .custom-text { font-family:Newsreader,Georgia,serif; font-size:clamp(18px,51.2px,72px); line-height:1.08; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .role-media { background: #120f0d; justify-content: stretch; }
+  .role-media.empty {
+    background:
+      radial-gradient(520px 240px at 80% 0%, rgba(200,90,69,.42), transparent 62%),
+      radial-gradient(420px 280px at 0% 100%, rgba(61,86,72,.38), transparent 58%),
+      #1c1612;
+  }
+  .role-media .fill, .role-media .piece, .role-media video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .role-media .fill { object-fit: cover; filter: blur(28px) brightness(.55); transform: scale(1.12); }
+  .role-media .piece { object-fit: contain; z-index: 1; }
+  .role-media.portrait .piece { object-fit: contain; }
+  .role-media video { object-fit: contain; z-index: 1; background: #120f0d; }
+  .role-media.scrim-bottom:after, .role-media.scrim-full:after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  }
+  .role-media.scrim-bottom:after { background: linear-gradient(transparent 42%, rgba(12,9,8,.78)); }
+  .role-media.scrim-full:after { background: rgba(16,12,10,.55); }
+  .shade {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 22px 28px 18px;
+    background: linear-gradient(transparent, rgba(10,8,7,.72));
+    color: #f6f1ea;
+    font-family: Outfit, "Segoe UI", sans-serif;
+  }
+  .live { display: flex; align-items: center; gap: 10px; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 0 rgba(200,90,69,.7); animation: pulse 1.6s ease-out infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(200,90,69,0); } 100% { box-shadow: 0 0 0 0 rgba(200,90,69,0); } }
+  .brand { line-height: 1; }
+  .brand-logo { max-width: 100%; max-height: 100%; object-fit: contain; object-position: left center; }
+  .social-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; height:100%; text-align:center; font-family:Outfit,"Segoe UI",sans-serif; }
+  .social-card .net { flex-shrink:0; }
+  .social-card img { width:min(100%, 198px); max-height:60%; object-fit:contain; background:white; padding:4px; }
+  .social-card b { font-size:clamp(11px,24px,36px); overflow-wrap:anywhere; }
+  .brand strong { font-weight: 650; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; font-family: Outfit, "Segoe UI", sans-serif; }
+  .brand em { display: block; font-style: italic; font-weight: 450; font-size: 28px; margin-top: 2px; }
+  .who { display: flex; align-items: center; gap: 12px; font-family: Outfit, "Segoe UI", sans-serif; }
+  .region.center .who { justify-content: center; }
+  .net { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); flex: none; }
+  .region.light .net { background: #f6f1ea; color: var(--ink); }
+  .net svg { width: 18px; height: 18px; display: block; }
+  .net.net-instagram { border-radius:27%; color:white; background:radial-gradient(circle at 27% 100%,#ffdb78 0%,#fa7e1e 24%,#d62976 49%,#962fbf 73%,#4f5bd5 100%); }
+  .net.net-facebook { color:white; background:#0866ff; }
+  .social-accounts { display:flex; flex-wrap:wrap; gap:.3em .8em; align-items:center; font:600 clamp(7px,16.8px,24px) Outfit,"Segoe UI",sans-serif; }
+  .social-account { display:flex; gap:.35em; align-items:center; }
+  .social-accounts .net, .social-card .net { width:clamp(12px,35.2px,42px); height:clamp(12px,35.2px,42px); }
+  .social-accounts .net svg, .social-card .net svg { width:70%; height:70%; }
+  .handle { font-size: 22px; font-weight: 600; }
+  .when { color: var(--muted); font-size: 15px; }
+  .region.light .when { color: rgba(246,241,234,.75); }
+  .kicker { font-family: Outfit, "Segoe UI", sans-serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--coral); font-weight: 600; }
+  .title { margin: 0; width:100%; overflow-wrap:anywhere; font-size:clamp(14px, min(51.2px, 49.5px), 52px); line-height:1.04; font-weight:550; letter-spacing:-.02em; }
+  .price { display: inline-flex; align-self: flex-start; font-family: Outfit, "Segoe UI", sans-serif; font-weight: 600; font-size: 18px; border: 1px solid rgba(28,22,18,.22); border-radius: 999px; padding: 4px 12px; }
+  .region.center .price { align-self: center; }
+  .region.light .price { border-color: rgba(246,241,234,.4); }
+  .role-text { display:block; }
+  .desc { margin:0; font-size:clamp(14px, min(25.6px, 25.2px), 26px); line-height:1.35; overflow-wrap:anywhere; white-space:pre-line; }
+  .qr { display: flex; gap: 14px; align-items: center; width: 100%; height: 100%; background: #fffdf9; border-radius: 16px; padding: 8px; box-shadow: 0 16px 40px rgba(28,22,18,.06); }
+  .region.light .qr { background: rgba(255,253,249,.94); }
+  .region.center .qr { width: auto; }
+  .qr img { height: 100%; width: auto; max-width: 46%; aspect-ratio: 1; object-fit: contain; background: white; }
+  .qr strong { display: block; font-size: clamp(18px, 25.6px, 28px); font-weight: 550; line-height: 1.05; margin-bottom: 6px; }
+  .qr span { display: block; color: var(--muted); font-size: clamp(14px, 17.6px, 18px); line-height: 1.3; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; width: 100%; font-family: Outfit, "Segoe UI", sans-serif; font-size: 15px; }
+  .region.center .foot { justify-content: center; }
+  .foot b { font-weight: 600; }
+  .hud { position: fixed; left: 22px; bottom: 18px; z-index: 9; display: flex; gap: 8px; opacity: 0; pointer-events: none; transition: opacity .25s ease; font-family: Outfit, "Segoe UI", sans-serif; }
+  body.show-ui .hud { opacity: 1; pointer-events: auto; }
+  .hud button, .hud a { appearance: none; border: 0; cursor: pointer; background: rgba(243,238,230,.92); color: var(--ink); text-decoration: none; border-radius: 999px; padding: 8px 14px; font: 500 14px Outfit, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <div id="stage"></div>
+  <small id="repo-check" hidden></small>
+  <div class="hud">
+    <button type="button" id="prev">Anterior</button>
+    <button type="button" id="next">Siguiente</button>
+    <button type="button" id="full">Pantalla completa</button>
+    <a href="/panel">Panel</a>
+  </div>
+<script>
+let slides = [];
+let index = 0;
+let timer = 0;
+let volume = 0.4;
+let builtKey = '';
+let pendingReshuffle = false;
+let forceStart = false;
+
+const ICONS = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 20v-6.1h2.1l.3-2.3h-2.4V10c0-.7.2-1.1 1.2-1.1H16.7V6.8c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v1.3H9v2.3h2.1V20h3.1z"/></svg>',
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.6 3.6 5.2 3.6 8s-1.2 5.4-3.6 8c-2.4-2.6-3.6-5.2-3.6-8s1.2-5.4 3.6-8z"/></svg>'
+};
+
+function iconFor(slide) {
+  if (slide.type === 'instagram' || slide.source === 'instagram' || slide.source === 'instagram_video') return ICONS.instagram;
+  if (slide.type === 'facebook' || slide.source === 'facebook') return ICONS.facebook;
+  return ICONS.web;
+}
+
+function mediaSrc(path) {
+  return typeof path === 'string' && path.indexOf('/media/') === 0 ? path : '';
+}
+
+function place(node, region) {
+  node.style.left = region.x + '%';
+  node.style.top = region.y + '%';
+  node.style.width = region.w + '%';
+  node.style.height = region.h + '%';
+  if (region.align === 'center') node.classList.add('center');
+  if (region.tone === 'light') node.classList.add('light');
+}
+
+function el(tag, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  return node;
+}
+
+function build(slide) {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  const layout = slide.layout && slide.layout.length ? slide.layout : [
+    {role:'media', x:0, y:0, w:62, h:100},
+    {role:'title', x:64, y:28, w:33, h:14},
+    {role:'text', x:64, y:46, w:33, h:18}
+  ];
+  layout.forEach((region) => {
+    if (region.role === 'price' && !slide.price) return;
+    if (region.role === 'text' && !slide.text) return;
+    if (region.role === 'kicker' && !slide.kicker) return;
+    const node = el('div', 'region role-' + region.role);
+    node.dataset.role = region.role;
+    place(node, region);
+    if (region.role === 'media') {
+      const src = mediaSrc(slide.image);
+      if (!src) node.classList.add('empty');
+      if (region.scrim) node.classList.add('scrim-' + region.scrim);
+      if (slide.fit === 'portrait' && !slide.video) node.classList.add('portrait');
+      if (slide.video && src) {
+        const vid = el('video');
+        vid.src = src;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.volume = volume;
+        vid.muted = volume <= 0;
+        node.appendChild(vid);
+        vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+      } else if (src) {
+        {
+          const fill = el('img', 'fill');
+          fill.src = src;
+          fill.alt = '';
+          node.appendChild(fill);
+        }
+        const img = el('img', 'piece');
+        img.src = src;
+        img.alt = slide.title || '';
+        node.appendChild(img);
+      }
+      const shade = el('div', 'shade');
+      shade.innerHTML = '<div class="live"><span class="dot"></span><span class="live-label"></span></div><div class="count"></div>';
+      node.appendChild(shade);
+    } else if (region.role === 'brand') {
+      node.innerHTML = '<img class="brand-logo" alt="Detalls by Mara"><div class="brand" hidden><strong>Detalls</strong><em>by Mara</em></div>';
+      const logo = node.querySelector('img');
+      logo.onerror = () => { logo.hidden = true; node.querySelector('.brand').hidden = false; };
+      logo.src = '/media/logo.png';
+    } else if (region.role.startsWith('social_')) {
+      const key = region.role.slice(7);
+      const defaults = {
+        web:{url:'https://www.detallsbymara.com/',label:'detallsbymara.com'},
+        instagram:{url:'https://www.instagram.com/detallsbymara/',label:'@detallsbymara'},
+        facebook:{url:'https://www.facebook.com/detallsbymara',label:'/detallsbymara'}
+      };
+      const social = (slide.socials || defaults)[key] || defaults[key];
+      node.innerHTML = '<div class="social-card"><div class="net"></div><img alt="Código QR"><b></b></div>';
+      node.querySelector('.net').classList.add('net-' + key);
+      node.querySelector('.net').innerHTML = ICONS[key] || ICONS.web;
+      node.querySelector('img').src = '/api/qr.svg?u=' + encodeURIComponent(social.url);
+      node.querySelector('b').textContent = social.label;
+    } else if (region.role === 'handle') {
+      const accounts = el('div', 'social-accounts');
+      for (const [key, fallback] of [['instagram', '@detallsbymara'], ['facebook', '/detallsbymara']]) {
+        const account = el('div', 'social-account');
+        const icon = el('span', 'net net-' + key);
+        icon.innerHTML = ICONS[key];
+        icon.setAttribute('aria-label', key);
+        const label = el('span');
+        label.textContent = slide.socials?.[key]?.label || fallback;
+        account.append(icon, label);
+        accounts.append(account);
+      }
+      node.append(accounts);
+    } else if (region.role === 'kicker') {
+      node.appendChild(el('div', 'kicker'));
+    } else if (region.role === 'title') {
+      node.appendChild(el('h1', 'title'));
+    } else if (region.role === 'price') {
+      node.appendChild(el('div', 'price'));
+    } else if (region.role === 'text') {
+      node.appendChild(el('p', 'desc'));
+    } else if (region.role === 'qr') {
+      node.innerHTML = '<div class="qr"><img alt="Código QR"><div><strong></strong><span></span></div></div>';
+    } else if (region.role === 'footer') {
+      node.innerHTML = '<div class="foot"><b>detallsbymara.com</b><span>Ausias March 11 · Meliana</span></div>';
+    } else if (region.role === 'custom') {
+      node.appendChild(el('div', 'custom-text'));
+      node.firstChild.textContent = region.value || '';
+    }
+    stage.appendChild(node);
+  });
+  fill(slide);
+}
+
+function fill(slide) {
+  const stage = document.getElementById('stage');
+  const fillAll = (selector, value) => stage.querySelectorAll(selector).forEach(node => { node.textContent = value; });
+  fillAll('.role-title .title', slide.title || '');
+  fillAll('.role-text .desc', slide.text || '');
+  fillAll('.role-price .price', slide.price || '');
+  fillAll('.role-kicker .kicker', slide.kicker || '');
+  const displayHandle = slide.type === 'instagram' ? ((slide.socials || {}).instagram || {}).label || '@detallsbymara' : slide.type === 'facebook' ? ((slide.socials || {}).facebook || {}).label || '/detallsbymara' : slide.handle || '@detallsbymara';
+  fillAll('.handle', displayHandle);
+  fillAll('.when', slide.when || '');
+  stage.querySelectorAll('.role-handle .net').forEach(node => { node.innerHTML = iconFor(slide); });
+  stage.querySelectorAll('.qr img').forEach(node => { node.src = '/api/qr.svg?u=' + encodeURIComponent(slide.qr_url || 'https://www.detallsbymara.com/'); });
+  fillAll('.qr strong', slide.qr_title || 'Escanea');
+  fillAll('.qr span', slide.qr_hint || '');
+  const title = stage.querySelector('.role-title .title');
+  if (title) title.textContent = slide.title || '';
+  const text = stage.querySelector('.role-text .desc');
+  if (text) text.textContent = slide.text || '';
+  const price = stage.querySelector('.role-price .price');
+  if (price) price.textContent = slide.price || '';
+  const kicker = stage.querySelector('.role-kicker .kicker');
+  if (kicker) kicker.textContent = slide.kicker || '';
+  const handle = stage.querySelector('.handle');
+  if (handle) handle.textContent = displayHandle;
+  const when = stage.querySelector('.when');
+  if (when) when.textContent = slide.when || '';
+  const net = stage.querySelector('.role-handle .net');
+  if (net) net.innerHTML = iconFor(slide);
+  const qr = stage.querySelector('.qr img');
+  if (qr) qr.src = '/api/qr.svg?u=' + encodeURIComponent(slide.qr_url || 'https://www.detallsbymara.com/');
+  const qrTitle = stage.querySelector('.qr strong');
+  if (qrTitle) qrTitle.textContent = slide.qr_title || 'Escanea';
+  const qrHint = stage.querySelector('.qr span');
+  if (qrHint) qrHint.textContent = slide.qr_hint || '';
+  const label = stage.querySelector('.live-label');
+  if (label) label.textContent = slide.video ? 'Reproduciendo' : 'En pantalla';
+  const count = stage.querySelector('.count');
+  if (count) count.textContent = (index + 1) + ' / ' + slides.length;
+  const vid = stage.querySelector('video');
+  if (vid) {
+    vid.volume = volume;
+    vid.muted = volume <= 0;
+  }
+  requestAnimationFrame(() => fitContent(Number(slide.duration) || 20));
+}
+
+const scrollAnimations = new WeakMap();
+function fitContent(seconds) {
+  const stage = document.getElementById('stage');
+  stage.querySelectorAll('.role-title .title').forEach(title => {
+    const region = title.parentElement;
+    const style = getComputedStyle(region);
+    const available = region.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    title.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(title).fontSize);
+    while (title.scrollHeight > available && size > 10) {
+      size -= 1;
+      title.style.fontSize = size + 'px';
+    }
+  });
+  let required = seconds;
+  stage.querySelectorAll('.role-text .desc').forEach(desc => {
+    const region = desc.parentElement;
+    const style = getComputedStyle(region);
+    const available = region.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const distance = Math.max(0, Math.ceil(desc.scrollHeight - available));
+    const duration = Math.max(seconds, distance / 28 + 2);
+    required = Math.max(required, duration);
+    const key = [desc.textContent, distance, duration, desc.clientWidth].join('|');
+    const old = scrollAnimations.get(desc);
+    if (old && old.key === key) return;
+    if (old) old.animation.cancel();
+    scrollAnimations.delete(desc);
+    if (distance > 1) {
+      const animation = desc.animate([
+        {transform:'translateY(0)'}, {transform:'translateY(0)', offset:1/duration},
+        {transform:`translateY(-${distance}px)`, offset:1-1/duration},
+        {transform:`translateY(-${distance}px)`}
+      ], {duration:duration*1000, fill:'both', easing:'linear'});
+      scrollAnimations.set(desc, {key, animation});
+    }
+  });
+  return required;
+}
+
+function resizeStage() {
+  const stage = document.getElementById('stage');
+  const scale = Math.min(innerWidth / stage.offsetWidth, innerHeight / stage.offsetHeight);
+  stage.style.setProperty('--screen-scale', scale);
+}
+window.addEventListener('resize', resizeStage);
+resizeStage();
+if (document.fonts) document.fonts.ready.then(() => fitContent(Number((slides[index] || {}).duration) || 20));
+
+function structure(slide) {
+  return [
+    slide.id, slide.template, slide.image, slide.video ? 1 : 0, slide.fit,
+    slide.price ? 1 : 0, slide.text ? 1 : 0, slide.kicker ? 1 : 0,
+    JSON.stringify(slide.layout || [])
+  ].join('|');
+}
+
+function arm(slide) {
+  const ms = Math.max(3, fitContent(Number(slide.duration) || 20)) * 1000;
+  const bar = document.getElementById('bar');
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.animation = 'load ' + ms + 'ms linear';
+  clearTimeout(timer);
+  timer = setTimeout(() => show(index + 1), ms);
+}
+
+function showEmpty(message) {
+  clearTimeout(timer);
+  builtKey = '';
+  build({
+    title: 'Detalls by Mara',
+    text: message,
+    kicker: 'La tele de la tienda',
+    handle: '@detallsbymara',
+    when: 'Meliana',
+    price: '',
+    image: '',
+    video: false,
+    fit: 'cover',
+    type: 'anuncio',
+    qr_url: 'https://www.instagram.com/detallsbymara/',
+    qr_title: 'Escanea y síguenos',
+    qr_hint: 'Instagram de la tienda.',
+    duration: 20,
+    layout: [
+      {role:'media', x:0, y:0, w:100, h:100, scrim:'full'},
+      {role:'kicker', x:10, y:30, w:80, h:6, tone:'light', align:'center'},
+      {role:'title', x:8, y:38, w:84, h:14, tone:'light', align:'center'},
+      {role:'text', x:12, y:54, w:76, h:12, tone:'light', align:'center'}
+    ]
+  });
+}
+
+function show(n) {
+  if (!slides.length) {
+    showEmpty('Estoy preparando el pase. En cuanto haya una pieza, sale sola.');
+    return;
+  }
+  if (n >= slides.length) {
+    pendingReshuffle = true;
+    forceStart = true;
+    clearTimeout(timer);
+    tick();
+    return;
+  }
+  if (n < 0) n = slides.length - 1;
+  index = n;
+  const slide = slides[index];
+  const key = structure(slide);
+  if (key !== builtKey) {
+    builtKey = key;
+    build(slide);
+  } else {
+    fill(slide);
+  }
+  arm(slide);
+}
+
+function applyShow(data) {
+  const repoCheck = document.getElementById('repo-check');
+  repoCheck.hidden = !data.repo_checked_at;
+  repoCheck.textContent = data.repo_checked_at || '';
+  const next = data.items || [];
+  const prev = slides[index];
+  const same = JSON.stringify(slides.map(structure)) === JSON.stringify(next.map(structure));
+  const prevDuration = prev ? prev.duration : 0;
+  slides = next;
+  volume = (Number(data.volume) || 0) / 100;
+  if (!slides.length) {
+    showEmpty('Estoy trayendo las piezas de detallsbymara.com. Si acabas de encenderla, espera un momento.');
+    return;
+  }
+  if (same && prev && !forceStart) {
+    index = Math.min(index, slides.length - 1);
+    fill(slides[index]);
+    if (slides[index].duration !== prevDuration) arm(slides[index]);
+    const vid = document.querySelector('#stage video');
+    if (vid) vid.volume = volume;
+    return;
+  }
+  let n = 0;
+  if (prev && !forceStart) {
+    n = slides.findIndex((slide) => slide.id === prev.id);
+    if (n < 0) n = 0;
+  }
+  forceStart = false;
+  show(n);
+}
+
+let polling = false;
+async function tick() {
+  if (polling) return;
+  polling = true;
+  const reshuffle = pendingReshuffle;
+  pendingReshuffle = false;
+  try {
+    const response = await fetch('/api/show' + (reshuffle ? '?reshuffle=1' : ''), {cache: 'no-store'});
+    if (!response.ok) throw new Error('sin tele');
+    const payload = await response.json();
+    if (!pendingReshuffle) applyShow(payload);
+  } catch (error) {
+    if (reshuffle) pendingReshuffle = true;
+    if (!slides.length) showEmpty('Abre la tele con arrancar.bat. Esta página tiene que venir del programa, no del archivo suelto.');
+  } finally { polling = false; }
+}
+
+const sheet = document.createElement('style');
+sheet.textContent = '@keyframes load { from { width: 0 } to { width: 100% } }';
+document.head.appendChild(sheet);
+
+document.getElementById('next').onclick = () => show(index + 1);
+document.getElementById('prev').onclick = () => show(index - 1);
+document.getElementById('full').onclick = () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+};
+document.getElementById('stage').addEventListener('click', () => { if (slides.length) show(index + 1); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') show(index + 1);
+  if (e.key === 'ArrowLeft') show(index - 1);
+  if (e.key === 'f' || e.key === 'F') document.getElementById('full').click();
+  if (e.key === 'p' || e.key === 'P') location.href = '/panel';
+});
+
+let hideUi;
+document.addEventListener('mousemove', () => {
+  document.body.classList.add('show-ui');
+  clearTimeout(hideUi);
+  hideUi = setTimeout(() => document.body.classList.remove('show-ui'), 1600);
+});
+
+if (new URLSearchParams(location.search).has('preview')) {
+  document.body.classList.remove('show-ui');
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== parent || !event.data || event.data.type !== 'layout-preview') return;
+    clearTimeout(timer);
+    const slide = event.data.slide;
+      if (event.data.muted) volume = 0;
+      if (!slide) { document.getElementById('stage').replaceChildren(); slides = []; return; }
+    slides = [slide]; index = 0;
+    build(slide);
+  });
+} else {
+  tick();
+  setInterval(tick, 2000);
+}
+</script>
+</body>
+</html>
